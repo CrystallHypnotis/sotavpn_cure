@@ -1,0 +1,5 @@
+/.env
+/.venv
+/all_configs.txt
+/best_configs.txt
+/test.py
