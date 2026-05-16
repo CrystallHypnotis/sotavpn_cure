@@ -19,25 +19,25 @@ services:
     image: caddy:2-alpine
     container_name: caddy_router
     restart: unless-stopped
-    ports:
-      - "80:80"    
-      - "${HTTPS_PORT:-443}:443"  
     environment:
       - DOMAIN=${DOMAIN:-localhost}
-      - HTTPS_PORT=${HTTPS_PORT:-443}
       - HTTP_PORT=${HTTP_PORT:-8000}
+      - HTTPS_PORT=${HTTPS_PORT:-443}
+    ports:
+      - "80:80"
+      - "${HTTPS_PORT:-443}:${HTTPS_PORT:-443}"
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile 
-      - caddy_data:/data                 
-      - caddy_config:/config             
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
     networks:
       - sotavpn-network
     depends_on:
       - sotavpn_cure
 
 volumes:
-  caddy_data:      
-  caddy_config:   
+  caddy_data:
+  caddy_config:
 
 networks:
   sotavpn-network:

@@ -1,3 +1,4 @@
 {$DOMAIN}:{$HTTPS_PORT} {
+    tls internal
     reverse_proxy sotavpn_cure:{$HTTP_PORT}
 }
