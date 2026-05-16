@@ -1,0 +1,44 @@
+services:
+  sotavpn_cure:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sotavpn_cure
+    env_file:
+      - .env
+    environment:
+      - UVICORN_HOST=0.0.0.0
+      - HTTP_PORT=${HTTP_PORT:-8000}
+    volumes:
+      - ./configs:/app/configs
+    restart: unless-stopped
+    networks:
+      - sotavpn-network
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy_router
+    restart: unless-stopped
+    ports:
+      - "80:80"    
+      - "${HTTPS_PORT:-443}:443"  
+    environment:
+      - DOMAIN=${DOMAIN:-localhost}
+      - HTTPS_PORT=${HTTPS_PORT:-443}
+      - HTTP_PORT=${HTTP_PORT:-8000}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile 
+      - caddy_data:/data                 
+      - caddy_config:/config             
+    networks:
+      - sotavpn-network
+    depends_on:
+      - sotavpn_cure
+
+volumes:
+  caddy_data:      
+  caddy_config:   
+
+networks:
+  sotavpn-network:
+    driver: bridge
